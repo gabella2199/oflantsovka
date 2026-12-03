@@ -363,7 +363,7 @@ function calc(){
   const gName={paronit:`Прокладка паронитовая ПОН-Б Ду ${Du} PN ${PN} ГОСТ 15180-86`,rubber:`Прокладка резиновая Ду ${Du} PN ${PN} ГОСТ 15180-86`,ptfe:`Прокладка PTFE Ду ${Du} PN ${PN}`}[gt];
   const tag=diff?`<span class="tag bad">≠ ГОСТ: ${g.n}×M${g.M}</span>`:'';
   const rows=[
-    {k:'pipe',n:`Труба ПЭ100 SDR ${sdrRu(sdr)} d${d} ГОСТ Р 70628.2-2023`,u:'м',q:pipeLen,dec:1},
+    {k:'pipe',n:`Труба ПЭ100 SDR ${sdrRu(sdr)} d${d}, отрезки по ${ru(base,base%1?3:0)} м, удлинение +${ru(2*stubL,stubL%1?1:0)} мм (с втулками ${ru(segL,3)} м) ГОСТ Р 70628.2-2023`,u:'м',q:pipeLen,dec:1},
     {k:'stub',n:`Втулка под фланец ПЭ100 d${d} SDR ${sdrRu(sdr)}${stubL?`, L=${stubL} мм`:''} ГОСТ Р 70628.3-2023`,u:'шт',q:tS},
     {k:'flan',n:`Фланец ${Du}-${PN}-01-${g?g.row:1}-B-${mat} ГОСТ 33259-2015`,u:'шт',q:tF}];
   if(metiz)rows.push(
@@ -372,7 +372,7 @@ function calc(){
     {k:'nut',n:`Гайка M${M} ГОСТ 5915-70`,u:'шт',q:tN,tag},
     ...(wn?[{k:'wash',n:`Шайба ${M} ГОСТ 11371-78`,u:'шт',q:tW,tag}]:[]));
   $('spec').innerHTML=rows.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${r.n}${r.tag||''}</td><td class="c">${r.u}</td><td class="r"><b>${ru(r.q,r.dec||0)}</b></td></tr>`).join('');
-  S.rows=rows;S.note=diff?`≠ ГОСТ 33259 (по ГОСТ ${g.n}×M${g.M})`:'';S.fn=`Спецификация_офланцовка_d${d}_SDR${sdrRu(sdr)}_Ду${Du}_PN${PN}_${N}шт`;
+  S.rows=rows;S.note=diff?`Ручной крепёж отличается от стандартного: ${g.n}×M${g.M}`:'';S.fn=`Спецификация_офланцовка_d${d}_SDR${sdrRu(sdr)}_Ду${Du}_PN${PN}_${N}шт`;
 
   // стоимость
   const pOn=$('price_on').checked;$('price_body').classList.toggle('dim',!pOn);$('cost_card').classList.toggle('hidden',!pOn);
@@ -552,12 +552,12 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
   $('v3d').classList.toggle('hidden',t.dataset.v!=='3d');$('v2d').classList.toggle('hidden',t.dataset.v!=='2d');if(T3.rs)T3.rs();});
 
 // ---------- копирование / печать ----------
-function specAoa(){const note=['bolt','nut','wash'];const has=!!S.note;
+function specAoa(){const note=['bolt','nut','wash'],withoutGost=['pipe','flan',...note],has=!!S.note;
   const head=['№','Наименование','Ед. изм.','Кол-во'].concat(has?['Примечание']:[]);
-  return [head].concat(S.rows.map((r,i)=>[i+1,r.n,r.u,r.dec?Math.round(r.q*10)/10:r.q].concat(has?[note.includes(r.k)?S.note:'']:[])));}
+  return [head].concat(S.rows.map((r,i)=>[i+1,withoutGost.includes(r.k)?r.n.replace(/ ГОСТ(?: Р)? \d+(?:\.\d+)*-\d+$/,''):r.n,r.u,r.dec?Math.round(r.q*10)/10:r.q].concat(has?[note.includes(r.k)?S.note:'']:[])));}
 function exportXlsx(){const aoa=specAoa(),fn=S.fn||'Спецификация';
   if(typeof XLSX!=='undefined'){const ws=XLSX.utils.aoa_to_sheet(aoa);const name=fn+'.xlsx';
-    ws['!cols']=[{wch:5},{wch:70},{wch:9},{wch:10}].concat(aoa[0].length>4?[{wch:32}]:[]);
+    ws['!cols']=[{wch:5},{wch:105},{wch:9},{wch:10}].concat(aoa[0].length>4?[{wch:55}]:[]);
     const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Спецификация');if(DL){const data=XLSX.write(wb,{type:'array',bookType:'xlsx'});DL.save({filename:name,data}).catch(e=>{if(e&&e.code!=='declined')alertBox('Не удалось сохранить файл: '+(e.message||e.code));});return;}
     if(IN_ARTIFACT){alertBox('Скачивание файлов в этом окне недоступно — используйте кнопку «Копировать» и вставьте в Excel.');return;}
     XLSX.writeFile(wb,name);return;}
