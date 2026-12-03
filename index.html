@@ -107,6 +107,62 @@ select,input[type=number],input[type=text]{max-width:100%;min-width:0}
   .tab{padding:7px 14px}
 }
 @media print{.top-actions,.inputs,.noprint{display:none!important}.grid{display:block}body{background:#fff}.card,.kpi{border-color:#ccc}.top{background:#fff;color:#000;border-bottom:2px solid #000}.top p{color:#444}}
+
+/* Отдельный лист для цеха */
+.shop-preview{color-scheme:light;position:fixed;inset:0;max-width:100%;max-height:100%;width:100%;height:100%;margin:0;border:0;padding:0;overflow:auto;background:#e8edf1;color:#142a3a}
+.shop-preview::backdrop{background:#142a3a66}
+.shop-toolbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px max(12px,calc((100% - 210mm)/2));background:#14243d;color:#fff}
+.shop-toolbar div{display:flex;gap:8px;flex-wrap:wrap}
+.shop-sheet{width:210mm;max-width:100%;min-height:296mm;margin:16px auto;padding:13mm 13.5mm;background:#fff;color:#142a3a;box-shadow:0 4px 24px #142a3a25;font:10pt/1.35 Arial,sans-serif;overflow-wrap:break-word}
+.shop-sheet h2{font-size:26pt;line-height:1.12;margin:6mm 0 2mm}
+.shop-sheet h3{font-size:13pt;margin:0 0 3mm}
+.shop-eyebrow{display:flex;justify-content:space-between;gap:2mm;align-items:center;color:#4b626e;font-size:8.5pt;font-weight:700;letter-spacing:.04em}
+.shop-badge{color:#142a3a;background:#fff1d2;padding:1mm 2mm;border-radius:1mm}
+.shop-pipe{font-size:13pt;color:#205b70;font-weight:700}
+.shop-info{display:flex;gap:8mm;margin:5mm 0 6mm;padding-bottom:4mm;border-bottom:1px solid #bcc9ce}
+.shop-info label{display:flex;gap:2mm;align-items:center;flex:1;white-space:nowrap}
+.shop-sheet .shop-info input{padding:1mm 2mm;background:#fff;color:#142a3a;border:1px solid #bcc9ce;border-radius:1mm;font-size:10pt}
+.shop-ink{display:none}
+.shop-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin:0 0 7mm}
+.shop-metrics div{border-radius:2mm;padding:3mm 3.5mm;border:1px solid #d2dee1;background:#eef4f6}
+.shop-metrics div:nth-child(2){background:#fff1d2;border-color:#e7d3a5}
+.shop-metrics span,.shop-metrics small{display:block;color:#4b626e}
+.shop-metrics span{font-size:8.5pt;font-weight:700}
+.shop-metrics strong{display:block;font-size:17pt;margin:2mm 0 1mm;font-variant-numeric:tabular-nums}
+.shop-metrics small{font-size:8.5pt}
+.shop-schematic{margin-bottom:7mm}
+.shop-section-title{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
+.shop-section-title small{color:#4b626e;font-size:8pt;white-space:nowrap}
+.shop-diagram{display:block;width:100%;height:auto;border:1px solid #bcc9ce;border-radius:2mm}
+.shop-sheet table{margin-bottom:7mm;table-layout:fixed}
+.shop-sheet th,.shop-sheet td{font-size:9.5pt;color:#142a3a;padding:2mm 2.5mm;border-bottom:1px solid #bcc9ce;vertical-align:middle;letter-spacing:normal}
+.shop-sheet th{font-size:8.5pt;color:#4b626e;background:#eef4f6}
+.shop-sheet th:first-child{width:27%}.shop-sheet th:last-child{width:19%}
+.shop-sheet td:first-child,.shop-sheet td:last-child{font-weight:700}
+.shop-sheet td:last-child,.shop-sheet th:last-child{text-align:right}
+.shop-sheet tr:nth-child(even){background:#f7f9fa}
+.shop-sign{border-top:1px solid #bcc9ce;padding-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm 4mm}
+.shop-notes{grid-column:1/-1;display:flex;gap:2mm;align-items:baseline;color:#4b626e}
+.shop-notes span{flex:1;border-bottom:1px solid #bcc9ce}
+.shop-foot{color:#4b626e;font-size:8pt;margin-top:8mm}
+@media screen and (max-width:620px){
+  .shop-sheet{margin:0 auto;min-height:0;padding:5mm 4mm;box-shadow:none}
+  .shop-sheet h2{font-size:20pt}.shop-info{gap:2mm;flex-wrap:wrap}.shop-info label{flex:1 1 42%}
+  .shop-metrics{gap:1.5mm}.shop-metrics div{padding:2mm}.shop-metrics strong{font-size:12pt}
+  .shop-sheet th,.shop-sheet td{font-size:8pt;padding:1.5mm}
+}
+@page workshop-a4{size:A4 portrait;margin:0}
+@media print{
+  body.shop-open{margin:0;padding:0;background:#fff}
+  body.shop-open > :not(#shop_preview){display:none!important}
+  body.shop-open #shop_preview{display:block!important;position:static!important;inset:auto!important;width:auto;max-width:none;height:auto;max-height:none;margin:0;border:0;padding:0;overflow:visible;background:#fff}
+  body.shop-open #shop_preview::backdrop{display:none}
+  body.shop-open .shop-toolbar,body.shop-open .shop-info input{display:none!important}
+  body.shop-open .shop-sheet{page:workshop-a4;width:210mm;max-width:none;min-height:0;margin:0;padding:13mm 13.5mm;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body.shop-open .shop-ink{display:inline-block;min-width:27mm;border-bottom:1px solid #bcc9ce;min-height:1em;white-space:normal;overflow-wrap:anywhere}
+  body.shop-open .shop-info,body.shop-open .shop-metrics,body.shop-open .shop-schematic,body.shop-open .shop-sheet table,body.shop-open .shop-sign{break-inside:avoid}
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -116,7 +172,7 @@ select,input[type=number],input[type=text]{max-width:100%;min-width:0}
 <header class="top"><div class="wrap">
   <div><h1>Офланцовка трубы ПЭ100</h1>
   <p>Фланцы ГОСТ 33259-2015 (тип 01, ряд 1) · труба ГОСТ Р 70628.2-2023 · втулки ГОСТ Р 70628.3-2023 · болты ГОСТ 7798-70 · шпильки ГОСТ 22042-76 · гайки ГОСТ 5915-70 · шайбы ГОСТ 11371-78 · прокладки ГОСТ 15180-86</p></div>
-  <div class="top-actions"><button class="btn btn-light" id="btn_xlsx">Скачать спецификацию (Excel)</button><button class="btn btn-ghost" id="btn_print">Печать / PDF</button></div>
+  <div class="top-actions"><button class="btn btn-light" id="btn_xlsx">Скачать спецификацию (Excel)</button><button class="btn btn-ghost" type="button" id="btn_shop">Лист для цеха</button><button class="btn btn-ghost" id="btn_print">Печать / PDF</button></div>
 </div></header>
 
 <main class="wrap grid">
@@ -231,6 +287,14 @@ select,input[type=number],input[type=text]{max-width:100%;min-width:0}
 </main>
 <nav class="mnav" aria-label="Навигация"><a href="#inp">Параметры</a><a href="#out" class="pri">Результат ↓</a></nav>
 
+<dialog id="shop_preview" class="shop-preview" aria-label="Предпросмотр листа для цеха">
+  <div class="shop-toolbar">
+    <strong>Предпросмотр A4</strong>
+    <div><button class="btn btn-light" type="button" id="shop_print">Печать / PDF</button><button class="btn btn-ghost" type="button" id="shop_close">Закрыть</button></div>
+  </div>
+  <article id="shop_sheet" class="shop-sheet"></article>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const D_LIST=[40,50,63,75,90,110,125,140,160,180,200,225,250,280,315,355,400,450,500,560,630,710,800,900,1000,1200,1400,1600];
@@ -283,8 +347,9 @@ const W={40:{21:.244,17:.292,13.6:.353,11:.427,9:.509},50:{26:.308,21:.369,17:.4
 630:{26:46.0,21:56.5,17:69.6,13.6:84.8,11:103,9:125},710:{26:58.5,21:72.1,17:88.4,13.6:108,11:131},
 800:{26:74.1,21:91.4,17:112,13.6:137,11:166},900:{26:93.8,21:116,17:142,13.6:173},1000:{26:116,21:143,17:175,13.6:214},
 1200:{26:167,21:206,17:252,13.6:308},1400:{26:214,21:279,17:343},1600:{26:280,21:364,17:450}};
+const pipeWall=(d,sdr)=>Math.max(2,Math.ceil(d/parseFloat(sdr)*10)/10);
 function pipeW(d,sdr){const t=W[d]&&W[d][parseFloat(sdr)];if(t)return{w:t,est:false};
-  const e=Math.max(2,Math.ceil(d/parseFloat(sdr)*10)/10);return{w:Math.PI*(d-e)*e*0.96e-3*1.04,est:true};}
+  const e=pipeWall(d,sdr);return{w:Math.PI*(d-e)*e*0.96e-3*1.04,est:true};}
 const defStub=d=>d<=63?80:d<=90?90:d<=125?100:d<=180?120:d<=250?140:d<=355?160:d<=500?190:d<=630?220:250;
 const defCollar=d=>d<=50?12:d<=63?14:d<=90?16:d<=125?18:d<=180?25:d<=250?30:d<=355?35:d<=450?46:d<=560?50:d<=630?56:60;
 const ru=(x,dd=0)=>x.toLocaleString('ru-RU',{minimumFractionDigits:dd,maximumFractionDigits:dd});
@@ -352,6 +417,7 @@ function calc(){
 
   // KPI
   const segL=base+2*stubL/1000;
+  S.shop={d,sdr,wall:pipeWall(d,sdr),Du,PN,mat,N,base,stubL,segL,pipeLen,tS,tF};
   $('kpis').innerHTML=[
     ['Отрезков',N,'шт',`по ${ru(base,base%1?1:0)} м`],
     ['Длина с втулками',ru(segL,3),'м','отрезок + 2 втулки'],
@@ -360,17 +426,17 @@ function calc(){
   ].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]} <span class="u">${k[2]}</span></div><div class="s">${k[3]}</div></div>`).join('');
 
   // спецификация
-  const gName={paronit:`Прокладка паронитовая ПОН-Б Ду ${Du} PN ${PN} ГОСТ 15180-86`,rubber:`Прокладка резиновая Ду ${Du} PN ${PN} ГОСТ 15180-86`,ptfe:`Прокладка PTFE Ду ${Du} PN ${PN}`}[gt];
-  const tag=diff?`<span class="tag bad">≠ ГОСТ: ${g.n}×M${g.M}</span>`:'';
+  const gName={paronit:`Прокладка паронитовая ПОН-Б Ду ${Du} PN ${PN}`,rubber:`Прокладка резиновая Ду ${Du} PN ${PN}`,ptfe:`Прокладка PTFE Ду ${Du} PN ${PN}`}[gt];
+  const tag=diff?`<span class="tag bad">Ручные параметры (стандарт: ${g.n}×M${g.M})</span>`:'';
   const rows=[
-    {k:'pipe',n:`Труба ПЭ100 SDR ${sdrRu(sdr)} d${d}, отрезки по ${ru(base,base%1?3:0)} м, удлинение +${ru(2*stubL,stubL%1?1:0)} мм (с втулками ${ru(segL,3)} м) ГОСТ Р 70628.2-2023`,u:'м',q:pipeLen,dec:1},
-    {k:'stub',n:`Втулка под фланец ПЭ100 d${d} SDR ${sdrRu(sdr)}${stubL?`, L=${stubL} мм`:''} ГОСТ Р 70628.3-2023`,u:'шт',q:tS},
-    {k:'flan',n:`Фланец ${Du}-${PN}-01-${g?g.row:1}-B-${mat} ГОСТ 33259-2015`,u:'шт',q:tF}];
+    {k:'pipe',n:`Труба ПЭ100 SDR ${sdrRu(sdr)} d${d}, отрезки по ${ru(base,base%1?3:0)} м, удлинение +${ru(2*stubL,stubL%1?1:0)} мм (с втулками ${ru(segL,3)} м)`,u:'м',q:pipeLen,dec:1},
+    {k:'stub',n:`Втулка под фланец ПЭ100 d${d} SDR ${sdrRu(sdr)}${stubL?`, L=${stubL} мм`:''}`,u:'шт',q:tS},
+    {k:'flan',n:`Фланец ${Du}-${PN}-01-${g?g.row:1}-B-${mat}`,u:'шт',q:tF}];
   if(metiz)rows.push(
     {k:'gask',n:gName,u:'шт',q:tG},
-    {k:'bolt',n:(bt==='bolt'?`Болт M${M}×${L} ГОСТ 7798-70`:`Шпилька M${M}×${L} ГОСТ 22042-76`),u:'шт',q:tB,tag},
-    {k:'nut',n:`Гайка M${M} ГОСТ 5915-70`,u:'шт',q:tN,tag},
-    ...(wn?[{k:'wash',n:`Шайба ${M} ГОСТ 11371-78`,u:'шт',q:tW,tag}]:[]));
+    {k:'bolt',n:(bt==='bolt'?`Болт M${M}×${L}`:`Шпилька M${M}×${L}`),u:'шт',q:tB,tag},
+    {k:'nut',n:`Гайка M${M}`,u:'шт',q:tN,tag},
+    ...(wn?[{k:'wash',n:`Шайба ${M}`,u:'шт',q:tW,tag}]:[]));
   $('spec').innerHTML=rows.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${r.n}${r.tag||''}</td><td class="c">${r.u}</td><td class="r"><b>${ru(r.q,r.dec||0)}</b></td></tr>`).join('');
   S.rows=rows;S.note=diff?`Ручной крепёж отличается от стандартного: ${g.n}×M${g.M}`:'';S.fn=`Спецификация_офланцовка_d${d}_SDR${sdrRu(sdr)}_Ду${Du}_PN${PN}_${N}шт`;
 
@@ -552,9 +618,77 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
   $('v3d').classList.toggle('hidden',t.dataset.v!=='3d');$('v2d').classList.toggle('hidden',t.dataset.v!=='2d');if(T3.rs)T3.rs();});
 
 // ---------- копирование / печать ----------
-function specAoa(){const note=['bolt','nut','wash'],withoutGost=['pipe','flan',...note],has=!!S.note;
+
+function shopMarkup(p,meta){
+  const f=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
+  const fmt=x=>f.format(x),mm=x=>fmt(x)+' мм';
+  const pipeSize='Ø'+p.d+' × '+fmt(p.wall)+' мм · SDR '+sdrRu(p.sdr);
+  const flanSize='Ду '+p.Du+' · PN '+p.PN+' · тип 01 · исп. B · '+esc2(p.mat);
+  const a=mm(p.base*1000),b=mm(p.segL*1000),end='+'+mm(p.stubL);
+  const order=esc2(meta.order),date=esc2(meta.date);
+  return `
+    <div class="shop-eyebrow"><span class="shop-badge">ЛИСТ ДЛЯ ЦЕХА</span><span>ОФЛАНЦОВКА / ЛИСТ 1 ИЗ 1</span></div>
+    <h2>Задание для цеха</h2><p class="shop-pipe">Труба ПЭ100 · ${pipeSize}</p>
+    <div class="shop-info">
+      <label>Заказ № <input id="shop_order" type="text" maxlength="24" value="${order}"><span id="shop_order_ink" class="shop-ink">${order}</span></label>
+      <label>Дата <input id="shop_date" type="text" maxlength="16" placeholder="ДД.ММ.ГГГГ" value="${date}"><span id="shop_date_ink" class="shop-ink">${date}</span></label>
+    </div>
+    <div class="shop-metrics">
+      <div><span>Количество</span><strong>${fmt(p.N)} шт.</strong><small>одинаковых отрезков</small></div>
+      <div><span>Длина отрезка</span><strong>${a}</strong><small>на каждый отрезок</small></div>
+      <div><span>Готовая длина</span><strong>${b}</strong><small>с двумя втулками</small></div>
+    </div>
+    <section class="shop-schematic">
+      <div class="shop-section-title"><h3>01. Схема одного отрезка</h3><small>Вид сбоку · не в масштабе</small></div>
+      <svg class="shop-diagram" viewBox="0 0 520 162" role="img" aria-label="Схема трубы с втулкой и фланцем на каждом конце">
+        <g stroke="#bcc9ce" fill="none"><path d="M55 63V37m410 26V37M55 99v35m410-35v35M91 93v31m338-31v31"/></g>
+        <g stroke="#205b70" fill="none"><path d="M55 39H465m-410 0 6-3m-6 3 6 3m404-3-6-3m6 3-6 3M91 123H429m-338 0 6-3m-6 3 6 3m332-3-6-3m6 3-6 3"/></g>
+        <rect x="91" y="72" width="338" height="16" rx="2" fill="#ddedf2" stroke="#205b70"/>
+        <g fill="#93bdca" stroke="#205b70"><rect x="60" y="69" width="31" height="22" rx="2"/><rect x="429" y="69" width="31" height="22" rx="2"/></g>
+        <g fill="#142a3a"><rect x="55" y="62" width="5" height="36"/><rect x="460" y="62" width="5" height="36"/></g>
+        <g fill="#205b70" font-family="Arial,sans-serif" font-size="11" font-weight="700">
+          <text x="260" y="28" text-anchor="middle">${b} — с втулками</text>
+          <text x="260" y="114" text-anchor="middle">${a} — длина отрезка</text>
+          <text x="55" y="145">${end}</text><text x="465" y="145" text-anchor="end">${end}</text>
+        </g>
+        <text x="260" y="145" text-anchor="middle" fill="#4b626e" font-family="Arial,sans-serif" font-size="10">На каждый конец: 1 втулка + 1 фланец</text>
+      </svg>
+    </section>
+    <section>
+      <h3>02. Комплектовка на всю партию</h3>
+      <table><thead><tr><th>Позиция</th><th>Размер / исполнение</th><th>Всего</th></tr></thead><tbody>
+        <tr><td>Труба ПЭ100</td><td>${pipeSize}</td><td>${fmt(p.pipeLen)} м</td></tr>
+        <tr><td>Втулка под фланец</td><td>Ø${p.d} · SDR ${sdrRu(p.sdr)} · длина ${mm(p.stubL)}</td><td>${fmt(p.tS)} шт.</td></tr>
+        <tr><td>Фланец</td><td>${flanSize}</td><td>${fmt(p.tF)} шт.</td></tr>
+      </tbody></table>
+    </section>
+    <div class="shop-sign"><strong>Выполнено: ______ из ${fmt(p.N)} шт.</strong><span>Проверил: __________________</span><div class="shop-notes">Примечание: <span></span></div></div>
+    <p class="shop-foot">Готовая длина рассчитана как длина отрезка плюс две длины втулки.</p>`;
+}
+const shopMeta={order:'',date:''};
+function openShop(){
+  calc();
+  if(!Number.isFinite(S.shop.base)||S.shop.base<=0){alertBox('Укажите длину отрезка больше нуля.');return;}
+  $('shop_sheet').innerHTML=shopMarkup(S.shop,shopMeta);
+  for(const key of ['order','date']){
+    const input=$('shop_'+key), ink=$('shop_'+key+'_ink');
+    input.addEventListener('input',()=>{shopMeta[key]=input.value;ink.textContent=input.value;});
+  }
+  $('shop_preview').showModal();
+  document.body.classList.add('shop-open');
+  $('shop_order').focus();
+}
+$('btn_shop').onclick=openShop;
+$('shop_close').onclick=()=>$('shop_preview').close();
+$('shop_preview').addEventListener('close',()=>{
+  document.body.classList.remove('shop-open');
+  $('btn_shop').focus();
+});
+$('shop_print').onclick=()=>window.print();
+
+function specAoa(){const note=['bolt','nut','wash'],has=!!S.note;
   const head=['№','Наименование','Ед. изм.','Кол-во'].concat(has?['Примечание']:[]);
-  return [head].concat(S.rows.map((r,i)=>[i+1,withoutGost.includes(r.k)?r.n.replace(/ ГОСТ(?: Р)? \d+(?:\.\d+)*-\d+$/,''):r.n,r.u,r.dec?Math.round(r.q*10)/10:r.q].concat(has?[note.includes(r.k)?S.note:'']:[])));}
+  return [head].concat(S.rows.map((r,i)=>[i+1,r.n,r.u,r.dec?Math.round(r.q*10)/10:r.q].concat(has?[note.includes(r.k)?S.note:'']:[])));}
 function exportXlsx(){const aoa=specAoa(),fn=S.fn||'Спецификация';
   if(typeof XLSX!=='undefined'){const ws=XLSX.utils.aoa_to_sheet(aoa);const name=fn+'.xlsx';
     ws['!cols']=[{wch:5},{wch:105},{wch:9},{wch:10}].concat(aoa[0].length>4?[{wch:55}]:[]);
@@ -612,7 +746,7 @@ $('pn_box').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.pn){$('pn').value=b.dataset.pn;S.pnDismiss='';}else S.pnDismiss=$('sdr').value+'|'+$('pn').value;calc();});
 $('m_on').addEventListener('change',e=>{
   if(e.target.checked){e.target.checked=false;const g=gost(+$('du').value,+$('pn').value);
-    $('m_confirm').innerHTML=`<b>Метизы будут отличаться от ГОСТ 33259-2015.</b> Для Ду ${$('du').value} PN ${$('pn').value} по ГОСТ: ${g?g.n+' × M'+g.M:'нет данных'}. Болты, не соответствующие отверстиям фланца, могут не встать. В спецификации такие позиции помечаются «≠ ГОСТ».<div class="acts"><button class="btn btn-dark" id="m_yes">Да, задать вручную</button><button class="btn btn-out" id="m_no">Отмена</button></div>`;
+    $('m_confirm').innerHTML=`<b>Метизы будут отличаться от ГОСТ 33259-2015.</b> Для Ду ${$('du').value} PN ${$('pn').value} по ГОСТ: ${g?g.n+' × M'+g.M:'нет данных'}. Болты, не соответствующие отверстиям фланца, могут не встать. В спецификации такие позиции помечаются «Ручные параметры».<div class="acts"><button class="btn btn-dark" id="m_yes">Да, задать вручную</button><button class="btn btn-out" id="m_no">Отмена</button></div>`;
     $('m_confirm').classList.remove('hidden');
     $('m_yes').onclick=()=>{S.manual=true;$('m_on').checked=true;$('m_confirm').classList.add('hidden');fillManual(g);calc();};
     $('m_no').onclick=()=>{$('m_confirm').classList.add('hidden');};
