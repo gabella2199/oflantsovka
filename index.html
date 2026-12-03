@@ -667,8 +667,7 @@ function shopMarkup(p,meta){
 }
 const shopMeta={order:'',date:''};
 function openShop(){
-  calc();
-  if(!Number.isFinite(S.shop.base)||S.shop.base<=0){alertBox('Укажите длину отрезка больше нуля.');return;}
+  if(!S.shop||!Number.isFinite(S.shop.base)||S.shop.base<=0){alertBox('Укажите длину отрезка больше нуля.');return;}
   $('shop_sheet').innerHTML=shopMarkup(S.shop,shopMeta);
   for(const key of ['order','date']){
     const input=$('shop_'+key), ink=$('shop_'+key+'_ink');
